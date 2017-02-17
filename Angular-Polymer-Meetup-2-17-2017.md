@@ -11,7 +11,7 @@ Alex, Anton, Wassim, Mark, Michael, Jai
   - Will be *merged* into 1 repo: Angular-Polymer
 
 - **PolymerElement** might be removed temporarily until we can get it working
-- PolymerElement currently doesn't work with AoT
+- [PolymerElement](https://github.com/platosha/angular-polymer/blob/master/src/polymer-element.ts#L68) currently doesn't work with AoT
 - Anton walked through PolymerElement function
   - ~4 Directives (validation/form/change-detection)
   - Need to figure out a way to re-create these without being a Function (returning Directives)
