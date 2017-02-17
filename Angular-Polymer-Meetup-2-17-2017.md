@@ -26,6 +26,7 @@ Alex, Anton, Wassim, Mark, Michael, Jai
 
 
 - **(?)** Current/older implementation breaks Augury (due to `ng.probe`), does the new PolymerRenderer fix this?
+  - [comment here on why](https://github.com/platosha/angular-polymer/issues/136#issuecomment-280680948)
 
 # Summary:
 
