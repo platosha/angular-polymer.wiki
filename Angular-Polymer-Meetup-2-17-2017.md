@@ -25,7 +25,7 @@ Alex, Anton, Wassim, Mark, Michael, Jai
   - `const Polymer: any = (<any>window).Polymer; // <-- will break Universal/web-workers`
 
 
-- **(?)** Current/older implementation breaks Augury (due to ng-helper), does the new PolymerRenderer fix this?
+- **(?)** Current/older implementation breaks Augury (due to `ng.probe`), does the new PolymerRenderer fix this?
 
 # Summary:
 
