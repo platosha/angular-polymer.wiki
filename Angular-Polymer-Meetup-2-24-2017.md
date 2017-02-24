@@ -31,4 +31,5 @@ Alex, Anton, Marc, Wassim, Mark, Michael, Rob, Stephen
 # Summary:
 
 - Missing links: **Event Mapping, Styling, ShadyDOM issues**
+- Test out Angular2/Polymer2 together to see if it helps the integration
 - Meet up sometime to look through some Angular2-Polymer2 examples and roadblocks we're facing.
