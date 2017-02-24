@@ -24,9 +24,15 @@ Alex, Anton, Marc, Wassim, Mark, Michael, Rob, Stephen
 
 # Current Major pain-points between Angular-Polymer integration:
 
-  @platosha / Anton can you list some here as well?
-  - 
+The following concerns using Polymer elements inside Angular components. Using Angular inside Polymer was not considered yet.
+
   - Paper checkbox example, bi-directional binding in Angular2 `[(checked)]` doesn't match paper-checkbox events.
+  - Polymer v1’s shady DOM issues, for example, paper-dropdown-menu in Angular 2 component template does not display `.dropdown-content`.
+  - `<template>` elements are not available inside Angular 2 component templates: iron-list requires wrapping itself with template into another Web Component, otherwise Angular eats up the template. (This issue was not solved in this project).
+  - Angular => Polymer propagation for deep changes of Object and Array properties: using iron-list in Angular 2 to display an Array of items, the Array and item changes from Angular 2 are not automatically displayed in iron-list, calls like `ironList.notifyPath('items')` are required.
+  - Styling Polymer elements from Angular 2 component styles:
+    - Polymer v1, by default, requires `<style is="custom-style">` for using custom CSS properties and mixins.
+    - Angular 2, by default, runs its style processing for component template, the 'is' attribute gets lost.
 
 # Summary:
 
