@@ -16,8 +16,8 @@ Alex, Anton, Marc, Wassim, Mark, Michael, Rob, Stephen
     - Polymer2 releasing in March.
 - Discussed Style & ShadyDOM things Angular-Polymer tries to patch
 
-- Custom property support in Angular 2+
-  - Style isEqualsCustom needs to be added otherwise inline `<style>` things get lost
+- Custom CSS property support in Angular 2+
+  - Style "is=custom-style" needs to be preserved to work with Polymer
 
 - Databind Object or Array to Polymer (it checks to see if it's different)
   - Rob suggested passed a new Object or copy of an object
@@ -26,7 +26,7 @@ Alex, Anton, Marc, Wassim, Mark, Michael, Rob, Stephen
 
 The following concerns using Polymer elements inside Angular components. Using Angular inside Polymer was not considered yet.
 
-  - Paper checkbox example, bi-directional binding in Angular2 `[(checked)]` doesn't match paper-checkbox events.
+  - Paper checkbox example, bi-directional binding in Angular2 `[(checked)]` doesn't match paper-checkbox events. ([plunker](https://plnkr.co/edit/1sUkMO?p=preview))
   - Polymer v1’s shady DOM issues, for example, paper-dropdown-menu in Angular 2 component template does not display `.dropdown-content`.
   - `<template>` elements are not available inside Angular 2 component templates: iron-list requires wrapping itself with template into another Web Component, otherwise Angular eats up the template. (This issue was not solved in this project).
   - Angular => Polymer propagation for deep changes of Object and Array properties: using iron-list in Angular 2 to display an Array of items, the Array and item changes from Angular 2 are not automatically displayed in iron-list, calls like `ironList.notifyPath('items')` are required.
