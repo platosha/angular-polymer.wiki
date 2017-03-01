@@ -1,13 +1,13 @@
 Using Polymer in Angular
 ========================
 
-# Problems and their workarounds
+# Issues and workarounds
 
 1. [Event mismatch in two-way binding](#event-mismatch-in-two-way-binding)
 2. [Custom CSS properties and mixins](#custom-css-properties-and-mixins)
-3. Shady DOM Issues
-4. `<template>` elements
-3. Change detection
+3. [Shady DOM Issues](#shady-dom-issues)
+4. [`<template>` elements](#template-elements)
+3. [Change detection](#change-detection)
 
 ## Event mismatch in two-way binding
 
@@ -17,7 +17,7 @@ Angular's two-way "banana in a box" data binding syntax only works for property/
 
 Note that this is not really specific to Polymer: any element (or web component) that does not issue `xChange` events won't work with Angular two-way data binding. More generally, conventions for event names and shapes are likely to break down at technology boundaries. The best approach - especially at technology boundaries - would be to avoid relying on convention for event names (and shapes) to begin with, and use explicit property and event binding instead. (Incidentlly,Polymer's own two-way binding - which faces similar dilemma - provides a way to specify a [custom change event name](https://www.polymer-project.org/1.0/docs/devguide/data-binding#two-way-native) for exactly this reason; does not seem to fully address the shape issue, though ...)
 
-Applicable to: Angular 2.x + Polymer 1.x & 2.x. Neither Angular two-way databinding nor Polymer are likely to change their event naming (and shaping) conventions.
+Applies to: Angular 2.x + Polymer 1.x & 2.x. Neither Angular two-way data binding nor Polymer are likely to change their event naming (and shaping) conventions.
 
 ### Workarounds
 - Don't use Angular's two-way data binding, which relies on event naming convention, and use explicit property and event binding instead. For example, for paper-checkbox, use `[checked]="v" (checked-changed)="v = $event.detail.value"` (could also listen to `iron-change` or `change`; note that their event shape is different) ([plunker](https://plnkr.co/edit/1sUkMO?p=preview))
