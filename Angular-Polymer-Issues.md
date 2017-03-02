@@ -4,7 +4,7 @@ Using Polymer in Angular
 # Issues and workarounds
 
 1. [Event mismatch in two-way binding](#event-mismatch-in-two-way-binding)
-2. [Custom CSS properties and mixins](#custom-css-properties-and-mixins)
+2. [`<style is="custom-style">` loses `is` attribute](#style-iscustom-style-loses-is-attribute)
 3. [Shady DOM Issues](#shady-dom-issues)
 4. [`<template>` elements](#template-elements)
 3. [Change detection](#change-detection)
@@ -23,18 +23,19 @@ Applies to: Angular 2.x + Polymer 1.x & 2.x. Neither Angular two-way data bindin
 - Don't use Angular's two-way data binding, which relies on event naming convention, and use explicit property and event binding instead. For example, for paper-checkbox, use `[checked]="v" (checked-changed)="v = $event.detail.value"` (could also listen to `iron-change` or `change`; note that their event shape is different) ([plunker](https://plnkr.co/edit/1sUkMO?p=preview))
 - Or, use `angular-polymer`: it listens to property`-changed` events and emits appropriate property`Change` events. Note that it uses `EventEmitter` and sets payload to `event.detail.value`. (changeEventsAdapterDirective [doc](https://github.com/platosha/angular-polymer/blob/master/docs/api.adoc#features), [source](https://github.com/platosha/angular-polymer/blob/master/src/polymer-element.ts#L112))
 
-## Custom CSS properties and mixins
+## `<style is="custom-style">` loses `is` attribute
 
-Global custom CSS properties and mixins - that can be used for styling Polymer elements - don't get applied when defined within Angular component styles, even if defined within `<style is="custom-style">`.
+When `<style is="custom-style">` ([documentation](https://www.polymer-project.org/1.0/docs/devguide/styling#custom-style), [API](https://www.polymer-project.org/1.0/docs/api/custom-style)) is used within Angular component styles, `is` attribute gets lost. Angular, by default, runs its style processing for component template, inserting `<style>` without any attributes into the main document. As a result of this some special features of Polymer's styling system won't be available for these styles, namely:
 
-Polymer’s custom properties shim (in use unless native support for CSS Properties is switched on) will only recognize globally defined custom properties and mixins if they are defined under `custom-style` element (`<style is="custom-style">`), as desribed [here](https://www.polymer-project.org/1.0/docs/devguide/styling#custom-style). The `'is'` attribute gets lost when Angular, by default, runs its style processing for component template; what gets inserted in the document is `<style>` without any attributes.
+- These styles will leak into local DOM of other elements
+- Global custom CSS properties and mixins defined in these styles won't get applied
 
 Applies to: Angular 2.x + Polymer 1.x (and probably 2.0)
 
 ### Workarounds
 
-- Put these settings where they would not be subject to Angular style processing, e.g. in `<style is="custom-style">` in global HTML (possibly via a [style module](https://www.polymer-project.org/1.0/docs/devguide/styling#style-modules)). This way they will be recognized and respected by Polymer's custom properties shim.
-- In browsers that support CSS properties [natively](http://caniuse.com/#feat=css-variables), one can use that instead (set `lazyRegister` and `useNativeCSSProperties` to `true` in [Polymer settings](https://www.polymer-project.org/1.0/docs/devguide/settings)). This won't help with custom CSS mixins, which are implemented in the shim.
+- Don't use `<style is="custom-style">` in Angular component styles. Instead, keep them in the main document (possibly via a [style module](https://www.polymer-project.org/1.0/docs/devguide/styling#style-modules)), where they won't be subject to Angular style processing.
+- In browsers that support CSS properties [natively](http://caniuse.com/#feat=css-variables), one can use that instead (set `lazyRegister` and `useNativeCSSProperties` to `true` in [Polymer settings](https://www.polymer-project.org/1.0/docs/devguide/settings)). This won't help with custom CSS mixins, which are supported by the Polymer’s custom properties shim.
 - Or, use `angular-polymer`: it adds the missing `is="custom-style"` to styles inserted by Angular ([source](https://github.com/platosha/angular-polymer/blob/master/src/polymer-element.ts#L21)).
 
 ## Shady DOM Issues
