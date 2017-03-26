@@ -9,8 +9,8 @@ Anton, Marc
 - Angular 2 / Polymer 2 integration
   - Swapping out polymer for polymer 2 does not work out of the box
   - DOM alone should work fine
-- ShadowDOM Renderer
-  - `paper-avatar` issue persists. If a direct attribute is assigned in the DOM: `<paper-avatar directAttr>` then the Shadow DOM support breaks
+- Shady DOM Renderer
+  - `paper-avatar` issue persists. If a direct attribute is assigned in the DOM: `<paper-avatar directAttr>` then the Shady DOM support breaks
 - iOS support
   - Works fine if `enableProductionMode` is called
   - If web app is run in dev mode then safar/chrome crashes after a couple of minutes (out of RAM)
@@ -18,13 +18,13 @@ Anton, Marc
 # Next steps
 
 - @platosha paper-avatar issue (https://github.com/platosha/angular-polymer/issues/141)
-- @platosha Release ShadowDOM renderer
+- @platosha Release Shady DOM renderer
 - @BorntraegerMarc Document renderer
 - @BorntraegerMarc test out angular 4 when rederer is ready
 
 # Roadmap
 
-  - After ShadowDOM Renderer is released focus on AoT capabilities
+  - After Shady DOM Renderer is released focus on AoT capabilities
   - Stop Polymer 1 integration and focus on Polymer 2
   - Start redesign library for polymer 2 integration
   - Considering replacing asci docs with normal Markdown
