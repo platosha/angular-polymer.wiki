@@ -7,7 +7,7 @@ Using Polymer in Angular
 2. [`<style is="custom-style">` loses `is` attribute](#style-iscustom-style-loses-is-attribute)
 3. [Shady DOM Issues](#shady-dom-issues)
 4. [`<template>` elements](#template-elements)
-3. [Change detection](#change-detection)
+3. [Deep change detection for Arrays and Objects](#deep-change-detection)
 
 ## Event mismatch in two-way binding
 
@@ -46,6 +46,18 @@ Polymer v1’s shady DOM issues, for example, paper-dropdown-menu in Angular 2 c
 
 `<template>` elements are not available inside Angular 2 component templates: iron-list requires wrapping itself with template into another Web Component, otherwise Angular eats up the template. (This issue was not solved in this project).
 
-## Change detection
+## Deep Change detection
 
-Angular => Polymer propagation for deep changes of Object and Array properties: using iron-list in Angular 2 to display an Array of items, the Array and item changes from Angular 2 are not automatically displayed in iron-list, calls like `ironList.notifyPath('items')` are required.
+When using data binding to Array or Object, deep changes are not detected and not propagated to Polymer elements. Deep changes are those that don't affect the reference (of Array or Object), e.g. adding an item to an Array with Array.push, or changing a key within an Object. For example, when using `iron-list` in Angular to display an Array of items, the Array and item changes from Angular are not automatically reflected in `iron-list`.
+
+Both Angular change detection and Polymer's dirty checking rely on references, and won't detect deep changes, which makes binding to arrays and objects a little tricky. Note that this issue is bigger that Angular or Polymer: How can any web component know when a subproperty of an object or array has changed, unless you give it an explicit signal?
+
+### Solutions
+- The easiest way to make it work is to ensure the reference itself changes, one way or another, for example by creating a new copy of the array, e.g. `myList = myList.slice()`. This change will be detected by Angular (causing it to set the property on the element) and recognized as a change by Polymer.
+- If the the original mutation is under one's control, one could use Polymer's [array mutation methods](https://www.polymer-project.org/1.0/docs/devguide/model-data#array-mutation) directly, after getting a reference to the Polymer element (using template variables and `@ViewChild`). For example, if you have a reference to `iron-list` in `myList`, `this.myList.nativeElement.push('items', newItem)` will work.
+- Alternatively, one can notify Polymer of [array mutations](https://www.polymer-project.org/1.0/docs/devguide/model-data#notifysplices) or [subproperty changes](https://www.polymer-project.org/1.0/docs/devguide/model-data#notify-path) after the fact.
+- For Polymer 2.0, instead of passing a copy of an object, another option is just to call the setter again. For example: 
+`myElement.someArray.push('foo'); myElement.someArray = myElement.someArray;` That will poke Polymer's data binding system and make it detect the change. Note that Angular won't call the setter for you, since it won't detect the reference change.
+- `angular-polymer` automates much of this by setting up custom change detection (via [`ngDoCheck` lifecycle hook](https://angular.io/docs/ts/latest/api/core/index/DoCheck-class.html)) that checks whether Arrays or Objects have changed and notifies Polymer property paths as needed. ([notifyForDiffers directive documentation](https://github.com/platosha/angular-polymer/blob/master/docs/api.adoc#features), [source](https://github.com/platosha/angular-polymer/blob/master/src/polymer-element.ts#L183))
+
+Applies to: Angular 2.x + Polymer 1.x & 2.x
