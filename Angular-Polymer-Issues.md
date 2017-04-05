@@ -52,6 +52,8 @@ When using data binding to Array or Object, deep changes are not detected and no
 
 Both Angular change detection and Polymer's dirty checking rely on references, and won't detect deep changes, which makes binding to arrays and objects a little tricky. Note that this issue is bigger that Angular or Polymer: How can any web component know when a subproperty of an object or array has changed, unless you give it an explicit signal?
 
+Applies to: Angular 2+ and Polymer 1.x & 2.x
+
 ### Solutions
 
 - The easiest way to make it work is to ensure the reference itself changes, one way or another, for example by creating a new copy of the array, e.g. `myList = myList.slice()`. This change will be detected by Angular (causing it to set the property on the element) and recognized as a change by Polymer.
@@ -60,5 +62,3 @@ Both Angular change detection and Polymer's dirty checking rely on references, a
 - For Polymer 2.0, instead of passing a copy of an object, another option is just to call the setter again. For example: 
 `myElement.someArray.push('foo'); myElement.someArray = myElement.someArray;` That will poke Polymer's data binding system and make it detect the change. Note that Angular won't call the setter for you, since it won't detect the reference change.
 - `angular-polymer` automates much of this by setting up custom change detection (via [`ngDoCheck` lifecycle hook](https://angular.io/docs/ts/latest/api/core/index/DoCheck-class.html)) that checks whether Arrays or Objects have changed and notifies Polymer property paths as needed. ([notifyForDiffersDirective documentation](https://github.com/platosha/angular-polymer/blob/master/docs/api.adoc#features), [source](https://github.com/platosha/angular-polymer/blob/master/src/polymer-element.ts#L183))
-
-Applies to: Angular 2+ and Polymer 1.x & 2.x
